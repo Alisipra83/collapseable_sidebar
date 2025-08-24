@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #333;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    position: fixed;
+    left: -250px; /* Hidden by default */
+    top: 0;
+    height: 100%;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+/* Logo */
+.logo {
+    width: 120px;
+    margin-bottom: 30px;
+}
+
+/* Navigation links */
+.nav-links {
+    list-style: none;
+    width: 100%;
+}
+
+.nav-links li a {
+    display: block;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.nav-links li a:hover {
+    background: #444;
+}
+
+.nav-links i {
+    margin-right: 10px;
+}
+
+/* Hamburger button */
+.hamburger {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    font-size: 22px;
+    background: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+/* Main content */
+.content {
+    flex: 1;
+    padding: 20px;
+    margin-left: 60px; /* default small space for hamburger */
+    margin-top: 30px;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.active ~ .content {
+    margin-left: 240px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+        left: -220px;
+    }
+    .sidebar.active {
+        left: 0;
+    }
+    .sidebar.active ~ .content {
+        margin-left: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+        left: -200px;
+    }
+
+    
+    .sidebar.active ~ .content {
+        margin-left: 190px;
+    }
+
+   
+    .hamburger {
+        top: 10px;
+        left: 10px;
+        font-size: 20px;
+        padding: 6px 10px;
+    }
+
+    /* Content stays full width */
+    .content {
+        margin-left: 0;
+    }
+}
